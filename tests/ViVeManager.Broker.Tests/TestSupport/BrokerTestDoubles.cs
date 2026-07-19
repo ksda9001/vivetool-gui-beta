@@ -56,3 +56,10 @@ internal static class BrokerTestDoubles
         new(id, FeatureStoreKind.Runtime, FeaturePriority.User, FeatureEnabledState.Default,
             false, false, 0, FeaturePayloadKind.None, 0);
 }
+
+internal sealed class EchoProcessor : IBrokerRequestProcessor
+{
+    public Task<BrokerResponse> ProcessAsync(BrokerRequest request, CancellationToken cancellationToken) =>
+        Task.FromResult(new BrokerResponse(BrokerProtocol.CurrentVersion, request.CorrelationId,
+            BrokerOutcome.Success, [], [], null));
+}
