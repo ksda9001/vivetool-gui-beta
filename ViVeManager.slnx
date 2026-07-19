@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ViVeManager.App/ViVeManager.App.csproj" />
+    <Project Path="src/ViVeManager.Broker/ViVeManager.Broker.csproj" />
+    <Project Path="src/ViVeManager.Broker.Contracts/ViVeManager.Broker.Contracts.csproj" />
+    <Project Path="src/ViVeManager.Core/ViVeManager.Core.csproj" />
+    <Project Path="src/ViVeManager.Infrastructure/ViVeManager.Infrastructure.csproj" />
+    <Project Path="src/ViVeManager.Interop/ViVeManager.Interop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ViVeManager.Broker.Tests/ViVeManager.Broker.Tests.csproj" />
+    <Project Path="tests/ViVeManager.Core.Tests/ViVeManager.Core.Tests.csproj" />
+    <Project Path="tests/ViVeManager.Infrastructure.Tests/ViVeManager.Infrastructure.Tests.csproj" />
+    <Project Path="tests/ViVeManager.Interop.Tests/ViVeManager.Interop.Tests.csproj" />
+  </Folder>
+</Solution>
