@@ -1,0 +1,14 @@
+.superpowers/
+work/
+outputs/
+
+.vs/
+bin/
+obj/
+AppPackages/
+TestResults/
+*.user
+*.suo
+*.pfx
+*.cer
+
