@@ -15,5 +15,11 @@
     <ProjectReference Include="..\ViVeManager.Broker.Contracts\ViVeManager.Broker.Contracts.csproj" />
     <ProjectReference Include="..\ViVeManager.Core\ViVeManager.Core.csproj" />
     <ProjectReference Include="..\ViVeManager.Infrastructure\ViVeManager.Infrastructure.csproj" />
+    <ProjectReference Include="..\ViVeManager.Interop\ViVeManager.Interop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Localization\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 </Project>

@@ -1,0 +1,112 @@
+<Page
+    x:Class="ViVeManager.App.Views.FeaturesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="24" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Title}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <Button Grid.Column="1" Content="{Binding ScanLabel}" Command="{Binding ScanCommand}"
+                    AutomationProperties.Name="Scan local Windows Feature Stores" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox PlaceholderText="{Binding SearchPlaceholder}" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Grid.Column="1" PlaceholderText="{Binding ManualIdPlaceholder}" Text="{Binding ManualId, Mode=TwoWay}" InputScope="Number" />
+        </Grid>
+
+        <Border Grid.Row="2" Padding="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="8" Visibility="{Binding AdvancedVisibility}">
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox ItemsSource="{Binding StoreOptions}" SelectedItem="{Binding SelectedStoreOption, Mode=TwoWay}"
+                          DisplayMemberPath="Label" Header="Store" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding PriorityOptions}" SelectedItem="{Binding SelectedPriorityOption, Mode=TwoWay}"
+                          DisplayMemberPath="Label" Header="Priority" />
+                <NumberBox Grid.Column="2" Header="Variant" Minimum="0" Maximum="63" Value="{Binding Variant, Mode=TwoWay}" />
+                <ComboBox Grid.Column="3" ItemsSource="{Binding PayloadOptions}" SelectedItem="{Binding SelectedPayloadOption, Mode=TwoWay}"
+                          DisplayMemberPath="Label" Header="Payload kind" />
+                <NumberBox Grid.Column="4" Header="Payload" Minimum="0" Maximum="4294967295" Value="{Binding Payload, Mode=TwoWay}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnSpacing="8" Padding="12,8" Background="{ThemeResource AccentPanelBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="44" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="140" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="1" Text="{Binding FeatureIdHeader}" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="2" Text="{Binding StoreHeader}" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="3" Text="{Binding StateHeader}" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="4" Text="{Binding PriorityHeader}" FontWeight="SemiBold" Visibility="{Binding AdvancedVisibility}" />
+            <TextBlock Grid.Column="5" Text="{Binding VariantHeader}" FontWeight="SemiBold" Visibility="{Binding AdvancedVisibility}" />
+            <TextBlock Grid.Column="6" Text="{Binding PayloadHeader}" FontWeight="SemiBold" Visibility="{Binding AdvancedVisibility}" />
+        </Grid>
+
+        <ListView Grid.Row="4" ItemsSource="{Binding Entries}" SelectionMode="None"
+                  AutomationProperties.Name="Locally configured feature entries">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnSpacing="8" Padding="8,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="140" />
+                        </Grid.ColumnDefinitions>
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" AutomationProperties.Name="Select feature" />
+                        <TextBlock Grid.Column="1" Text="{Binding FeatureId}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Store}" />
+                        <TextBlock Grid.Column="3" Text="{Binding State}" />
+                        <TextBlock Grid.Column="4" Text="{Binding Priority}" Visibility="{Binding AdvancedVisibility}" />
+                        <TextBlock Grid.Column="5" Text="{Binding Variant}" Visibility="{Binding AdvancedVisibility}" />
+                        <TextBlock Grid.Column="6" Text="{Binding Payload}" Visibility="{Binding AdvancedVisibility}" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Grid Grid.Row="5" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Content="{Binding EnableLabel}" Command="{Binding EnableCommand}" />
+            <Button Grid.Column="1" Content="{Binding DisableLabel}" Command="{Binding DisableCommand}" />
+            <Button Grid.Column="2" Content="{Binding ResetLabel}" Command="{Binding ResetCommand}" />
+            <TextBlock Grid.Column="3" Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </Grid>
+    </Grid>
+</Page>
