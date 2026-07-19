@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.301
+      - name: Restore
+        run: dotnet restore ViVeManager.slnx
+      - name: Test
+        run: dotnet test ViVeManager.slnx -c Release --no-restore
+      - name: Build x64
+        run: dotnet build src/ViVeManager.App -c Release -p:Platform=x64 -r win-x64 --no-restore
+      - name: Build ARM64
+        run: dotnet build src/ViVeManager.App -c Release -p:Platform=ARM64 -r win-arm64 --no-restore
+      - name: Generate assets
+        shell: pwsh
+        run: ./eng/GenerateAssets.ps1
+      - name: Build unsigned Store bundle
+        shell: pwsh
+        run: ./eng/Build-Packages.ps1 -Unsigned
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vive-manager-unsigned
+          path: |
+            artifacts/store/*
+            artifacts/direct/x64/**
+            artifacts/direct/arm64/**
+          if-no-files-found: error

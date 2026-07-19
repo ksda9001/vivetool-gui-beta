@@ -58,4 +58,16 @@ public sealed class FeatureOperationServiceTests
         Assert.AreEqual((uint)55, result.Entries.Single().FeatureId);
         Assert.AreEqual(1, harness.Broker.Requests.Count);
     }
+
+    [TestMethod]
+    public async Task ScanAsync_DoesNotStartBrokerWhenElevationIsDisabled()
+    {
+        var harness = OperationHarness.ForScanFallback(55);
+
+        var result = await harness.Service.ScanAsync(allowElevation: false, CancellationToken.None);
+
+        Assert.IsEmpty(result.Entries);
+        Assert.HasCount(2, result.Failures);
+        Assert.IsEmpty(harness.Broker.Requests);
+    }
 }

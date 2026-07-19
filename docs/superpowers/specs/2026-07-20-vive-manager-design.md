@@ -12,7 +12,7 @@ The application targets Windows 10 version 2004 (build 19041) and later. It ship
 
 The product has two distribution channels from one source tree:
 
-- A framework-dependent, packaged MSIX Bundle for Microsoft Store submission containing x64 and ARM64 packages.
+- A self-contained, packaged MSIX Bundle for Microsoft Store submission containing x64 and ARM64 packages.
 - Self-contained, architecture-specific GitHub release artifacts for direct distribution and troubleshooting.
 
 Store certification cannot be guaranteed by code alone. The package requires restricted elevation capability review because mutations need an elevated helper. Partner Center identity, publisher information, signing, age rating, privacy URL, and Microsoft approval remain publication prerequisites supplied by the publisher.
@@ -45,11 +45,11 @@ Store certification cannot be guaranteed by code alone. The package requires res
 - UI: WinUI 3 on the stable Windows App SDK 2.2 line.
 - Minimum OS TFM: `net10.0-windows10.0.19041.0`.
 - Runtime identifiers: `win-x64` and `win-arm64`.
-- Store deployment: framework-dependent packaged application; Store installs the matching Windows App SDK framework.
+- Store deployment: self-contained packaged application with the matching .NET and Windows App SDK runtime, avoiding a separate runtime prerequisite.
 - Direct deployment: self-contained per-architecture builds.
 - Source structure: SDK-style projects with nullable reference types and warnings-as-errors for owned code.
 
-Windows App SDK 2.2 supports Windows 10 build 17763 and later, so the product's stricter build 19041 minimum is compatible with the framework. Microsoft recommends packaged, framework-dependent deployment for Store applications and provides x64 and ARM64 runtimes.
+Windows App SDK 2.2 supports Windows 10 build 17763 and later, so the product's stricter build 19041 minimum is compatible with the framework. The release build publishes architecture-specific self-contained runtimes so x64 and ARM64 Store packages can be reproduced without a machine-wide runtime prerequisite.
 
 ## 5. Process and component architecture
 

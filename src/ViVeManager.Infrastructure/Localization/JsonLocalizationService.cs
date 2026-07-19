@@ -31,6 +31,10 @@ public sealed partial class JsonLocalizationService : ILocalizationService
     }
 
     public string CurrentLanguage { get; private set; }
+    public IReadOnlyList<InstalledLanguage> InstalledLanguages => packs.Values
+        .Select(pack => new InstalledLanguage(pack.LanguageTag, pack.DisplayName))
+        .OrderBy(pack => pack.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+        .ToArray();
 
     public event EventHandler? LanguageChanged;
 

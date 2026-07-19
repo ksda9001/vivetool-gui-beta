@@ -50,11 +50,19 @@ public sealed class FeaturesViewModel : ViewModelBase
     private PayloadOption selectedPayloadOption;
     private double variant;
     private double payload;
+    private bool confirmChanges;
+    private bool allowElevatedScan;
 
-    public FeaturesViewModel(FeatureOperationService operations, ILocalizationService localization)
+    public FeaturesViewModel(
+        FeatureOperationService operations,
+        ILocalizationService localization,
+        bool confirmChanges,
+        bool allowElevatedScan)
     {
         this.operations = operations;
         this.localization = localization;
+        this.confirmChanges = confirmChanges;
+        this.allowElevatedScan = allowElevatedScan;
         StoreOptions =
         [
             new(localization.Get("Store.Runtime"), FeatureStoreSelection.Runtime),
@@ -138,6 +146,9 @@ public sealed class FeaturesViewModel : ViewModelBase
     public PayloadOption SelectedPayloadOption { get => selectedPayloadOption; set => SetProperty(ref selectedPayloadOption, value); }
     public double Variant { get => variant; set => SetProperty(ref variant, Math.Clamp(value, 0, 63)); }
     public double Payload { get => payload; set => SetProperty(ref payload, Math.Clamp(value, 0, uint.MaxValue)); }
+    public bool ConfirmChanges { get => confirmChanges; set => SetProperty(ref confirmChanges, value); }
+    public bool AllowElevatedScan { get => allowElevatedScan; set => SetProperty(ref allowElevatedScan, value); }
+    public Func<Task<bool>> ConfirmMutationAsync { get; set; } = static () => Task.FromResult(true);
 
     private async Task ScanAsync()
     {
@@ -145,7 +156,7 @@ public sealed class FeaturesViewModel : ViewModelBase
         try
         {
             Status = localization.Get("Scan.Progress");
-            var result = await operations.ScanAsync(allowElevation: true, CancellationToken.None);
+            var result = await operations.ScanAsync(AllowElevatedScan, CancellationToken.None);
             allEntries.Clear();
             allEntries.AddRange(result.Entries);
             RebuildRows();
@@ -177,6 +188,12 @@ public sealed class FeaturesViewModel : ViewModelBase
         if (ids.Count == 0)
         {
             Status = localization.Get("Error.NoSelection");
+            return;
+        }
+
+        if (ConfirmChanges && !await ConfirmMutationAsync())
+        {
+            Status = localization.Get("Action.Cancel");
             return;
         }
 

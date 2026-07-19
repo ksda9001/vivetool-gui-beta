@@ -74,6 +74,8 @@ foreach ($architecture in $architectures) {
         ("-p:Platform=$($architecture.Platform)") '-p:PublishSingleFile=true' `
         '-p:PublishTrimmed=false' '-o' $directDirectory
 
+    Get-ChildItem -LiteralPath $directDirectory -Filter '*.pdb' -File | Remove-Item -Force
+
     Copy-Item -LiteralPath (Join-Path $repositoryRoot 'LICENSE') -Destination $directDirectory
     Copy-Item -LiteralPath (Join-Path $repositoryRoot 'THIRD_PARTY_NOTICES.md') -Destination $directDirectory
 

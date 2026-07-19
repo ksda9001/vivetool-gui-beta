@@ -38,6 +38,7 @@ public sealed class LocalizationTests
         await harness.Service.ImportAsync(
             """{"schemaVersion":1,"languageTag":"fr-FR","displayName":"Français","strings":{"Action.Enable":"Activer"}}""",
             CancellationToken.None);
+        Assert.IsTrue(harness.Service.InstalledLanguages.Any(language => language.LanguageTag == "fr-FR"));
         await harness.Service.SetLanguageAsync("fr-FR", CancellationToken.None);
         Assert.AreEqual("Activer", harness.Service.Get("Action.Enable"));
     }
@@ -59,5 +60,16 @@ public sealed class LocalizationTests
         await store.SaveAsync(expected, CancellationToken.None);
         Assert.AreEqual(expected, await store.LoadAsync(CancellationToken.None));
         Assert.IsFalse(File.Exists(Path.Combine(temp.Path, "settings-v1.json.tmp")));
+    }
+
+    [TestMethod]
+    public async Task SettingsStore_UsesSystemLanguageBeforeFirstSave()
+    {
+        using var temp = new TemporaryDirectory();
+        var store = new AppSettingsStore(Path.Combine(temp.Path, "settings-v1.json"));
+
+        var settings = await store.LoadAsync(CancellationToken.None);
+
+        Assert.AreEqual("system", settings.Language);
     }
 }

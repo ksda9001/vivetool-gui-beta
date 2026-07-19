@@ -8,7 +8,7 @@
             <ComboBox Header="{Binding LanguageLabel}" ItemsSource="{Binding Languages}"
                       SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}" DisplayMemberPath="Label" />
             <ComboBox Header="{Binding ThemeLabel}" ItemsSource="{Binding Themes}"
-                      SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" />
+                      SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" DisplayMemberPath="Label" />
             <ToggleSwitch Header="{Binding ConfirmLabel}" IsOn="{Binding ConfirmChanges, Mode=TwoWay}" />
             <ToggleSwitch Header="{Binding ElevatedScanLabel}" IsOn="{Binding AllowElevatedScan, Mode=TwoWay}" />
             <TextBox Header="{Binding ImportLabel}" Text="{Binding ImportPath, Mode=TwoWay}"

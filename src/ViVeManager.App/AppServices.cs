@@ -35,9 +35,12 @@ public sealed class AppServices
         Operations = new FeatureOperationService(nativeStore, broker, HistoryStore,
             new SystemClock(), new WindowsEnvironmentInfo());
 
-        Features = new FeaturesViewModel(Operations, Localization);
+        Features = new FeaturesViewModel(Operations, Localization, savedSettings.ConfirmChanges,
+            savedSettings.AllowElevatedScan);
         History = new HistoryViewModel(HistoryStore, Operations, Localization);
-        Settings = new SettingsViewModel(SettingsStore, Localization, savedSettings);
+        Settings = new SettingsViewModel(SettingsStore, Localization, savedSettings,
+            value => Features.AllowElevatedScan = value);
+        Settings.SettingsSaved += settings => Features.ConfirmChanges = settings.ConfirmChanges;
         About = new AboutViewModel(Localization);
         Main = new MainViewModel(Localization, Features);
     }

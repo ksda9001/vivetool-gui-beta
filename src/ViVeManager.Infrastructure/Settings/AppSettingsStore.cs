@@ -17,7 +17,7 @@ public sealed record AppSettings(
     bool ConfirmChanges,
     bool AllowElevatedScan)
 {
-    public static AppSettings Default { get; } = new("en-US", AppTheme.System, true, true);
+    public static AppSettings Default { get; } = new("system", AppTheme.System, true, true);
 }
 
 public sealed class AppSettingsStore(string path)
