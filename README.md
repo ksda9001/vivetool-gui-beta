@@ -8,6 +8,16 @@ It scans entries already present on the local PC, supports numeric feature IDs,
 and records enable, disable, reset, and undo attempts in an append-only local
 history.
 
+
+## First use — inspect without changing Windows
+
+1. Use a matching x64 or ARM64 build on a supported Windows version; check the package origin and signing. If building locally, follow the Build section; an unsigned package is not a Store release.
+2. Open the Features page in Basic mode and select **Scan**. Review the returned feature IDs, Runtime/Boot store and configuration state. Search or filter the list by a known ID relevant to your exact Windows build. A missing ID does not imply that a feature is disabled.
+3. Use History to check recorded operations. Leave Enable/Disable/Reset untouched for the initial inspection; these are writes, not queries.
+4. For a deliberate change, use an authorized disposable VM or tested backup, confirm the chosen ID/state/priority, and check the resulting local state. Windows may require a restart and the app does not restart it for you.
+
+**Troubleshooting:** a failed or empty scan may reflect permissions, build support or the local store, not absence of every Windows feature. Do not use random feature IDs found online as a test case.
+
 ## At a glance
 
 - **Audience:** Windows users and maintainers evaluating local Feature Store configuration.
