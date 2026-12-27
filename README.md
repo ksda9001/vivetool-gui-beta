@@ -1,10 +1,19 @@
 # ViVe Manager
 
+English | [简体中文](README.zh-CN.md)
+
 ViVe Manager is an offline WinUI 3 desktop interface for the Windows Feature
 Store APIs implemented by [ViVe](https://github.com/thebookisclosed/ViVe).
 It scans entries already present on the local PC, supports numeric feature IDs,
 and records enable, disable, reset, and undo attempts in an append-only local
 history.
+
+## At a glance
+
+- **Audience:** Windows users and maintainers evaluating local Feature Store configuration.
+- **Platform:** native Windows desktop application; x64 and ARM64 only.
+- **Read/write separation:** review current local settings first; changing flags may destabilize Windows. Use a disposable VM and backup when possible.
+- **Build:** the pinned SDK and package tooling are described below. Unsigned test packages are not proof of Store availability.
 
 ## Product scope
 
